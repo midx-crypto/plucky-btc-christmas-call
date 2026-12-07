@@ -13,6 +13,9 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(TEXT)
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        if f.read() != TEXT:
+            raise SystemExit("written entry.txt does not match TEXT")
 
 if __name__ == "__main__":
     main()
